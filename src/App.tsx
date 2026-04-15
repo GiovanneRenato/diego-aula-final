@@ -5,25 +5,30 @@
 
 import { MainLayout } from "./components/templates/MainLayout";
 import { GeneratorForm } from "./components/organisms/GeneratorForm";
+import { FirebaseProvider, useFirebase } from "./FirebaseContext";
+import { getValue } from "./firebase";
 
-export default function App() {
+function AppContent() {
+  const { isReady, remoteConfig } = useFirebase();
+  const heroTitle = isReady ? getValue(remoteConfig, 'hero_title').asString() : 'Transforme links em experiências visuais.';
+
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 antialiased selection:bg-cyan-500/30 relative">
-      {/* Background Visual "Vibe" - Atmospheric Recipe */}
+    <div className="min-h-screen bg-bg text-white antialiased selection:bg-cyan-vibe/30 relative">
+      {/* Background Visual "Glows" from Elegant Dark theme */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute -top-[10%] -left-[10%] h-[40%] w-[40%] rounded-full bg-cyan-500/10 blur-[120px]" />
-        <div className="absolute top-[60%] -right-[5%] h-[50%] w-[50%] rounded-full bg-purple-500/10 blur-[120px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[60%] w-[60%] rounded-full bg-blue-500/5 blur-[150px]" />
+        <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-[radial-gradient(circle,rgba(6,182,212,0.1)_0%,transparent_70%)] blur-[120px]" />
+        <div className="absolute bottom-[10%] -right-[5%] w-[45%] h-[45%] bg-[radial-gradient(circle,rgba(168,85,247,0.08)_0%,transparent_70%)] blur-[120px]" />
       </div>
 
       <MainLayout>
-        <section className="space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-4">
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-              Transforme links em <span className="text-cyan-500">experiências visuais.</span>
-            </h2>
+        <section className="space-y-12">
+          <div className="hero text-center max-w-2xl mx-auto space-y-3">
+            <h1 className="text-[48px] font-extrabold tracking-[-1.5px] leading-[1.1]">
+              {heroTitle.split('experiências')[0]}
+              <span className="text-gradient">experiências visuais.</span>
+            </h1>
             <p className="text-zinc-400 text-lg">
-              Crie QRCodes limpos, modernos e de alta resolução em segundos.
+              Crie QR Codes limpos, modernos e de alta resolução em segundos para o seu negócio ou projeto pessoal.
             </p>
           </div>
 
@@ -31,5 +36,13 @@ export default function App() {
         </section>
       </MainLayout>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <FirebaseProvider>
+      <AppContent />
+    </FirebaseProvider>
   );
 }
